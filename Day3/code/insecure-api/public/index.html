@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8" />
+  <title>我的账户</title>
+  <style>body{font-family:system-ui;max-width:520px;margin:40px auto}pre{background:#f5f5f5;padding:12px;border-radius:8px}</style>
+</head>
+<body>
+  <h1>我的账户</h1>
+  <p>当前登录用户 id:<b id="uid">1</b></p>
+  <button onclick="loadMe()">查看我的信息</button>
+  <pre id="out">点上面的按钮</pre>
+
+  <script>
+    // 当前登录用户(演示用,写死成 1)
+    const CURRENT_UID = 1;
+    document.getElementById('uid').textContent = CURRENT_UID;
+
+    async function loadMe() {
+      const data = await (await fetch('/api/user/' + CURRENT_UID)).json();
+      document.getElementById('out').textContent = JSON.stringify(data, null, 2);
+    }
+  </script>
+</body>
+</html>
