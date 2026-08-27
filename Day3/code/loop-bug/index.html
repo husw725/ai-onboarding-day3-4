@@ -15,19 +15,21 @@
     // 模拟后端搜索:短词返回慢、长词返回快(现实里网络延迟本就不稳定),
     // 于是"先发出的请求后返回"很容易发生。
     function fakeSearch(keyword) {
-      const delay = Math.max(80, 600 - keyword.length * 120);
+      const delay = Math.max(180, 1600 - keyword.length * 120);
       return new Promise((resolve) => {
         setTimeout(() => resolve('你搜索了:' + keyword), delay);
       });
     }
 
-    let latestKeyword = '';
+    let latestRequestId = 0;
 
     document.getElementById('q').addEventListener('input', async (e) => {
-      latestKeyword = e.target.value;
-      const text = await fakeSearch(latestKeyword);
-      // BUG:多次快速输入时,先发出的请求可能后返回,
-      // 结果框会被"过期的结果"覆盖,显示的不是你最后输入的那个词。
+      const keyword = e.target.value;
+      const requestId = ++latestRequestId;
+      const text = await fakeSearch(keyword);
+
+      // 只允许最后一次搜索更新结果，忽略更早返回的过期请求。
+      if (requestId !== latestRequestId) return;
       document.getElementById('result').textContent = text;
     });
   </script>
