@@ -2,6 +2,11 @@
 
 API key 只保存在本地 `.env`，由 Node 服务端读取；浏览器页面拿不到 key。
 
+## 环境要求
+
+- **Node.js 22.5 或更高版本**（数据库使用该版本开始提供的内置 `node:sqlite`）
+- 可用 `node --version` 查看当前版本；Node 20 等旧版本无法启动本项目
+
 ```powershell
 cd Day5/code
 Copy-Item .env.example .env

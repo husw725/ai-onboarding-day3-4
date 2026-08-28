@@ -2,6 +2,13 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+
+const [nodeMajor, nodeMinor] = process.versions.node.split('.').map(Number);
+if (nodeMajor < 22 || (nodeMajor === 22 && nodeMinor < 5)) {
+  console.error(`无法启动：当前 Node.js 是 ${process.versions.node}，SQLite 持久化需要 Node.js 22.5 或更高版本。`);
+  process.exit(1);
+}
+
 const { createGenerationStore } = require('./db');
 
 const HOST = '127.0.0.1';
